@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wumpus World Agent</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Wumpus World <span>Knowledge-Based Agent · Propositional Logic</span></h1>
+<div class="layout">
+  <div class="left-panel">
+    <div class="controls">
+      <div style="display:flex;align-items:center;gap:6px">
+        <label>Rows</label>
+        <input type="number" id="inp-rows" value="4" min="3" max="8">
+      </div>
+      <div style="display:flex;align-items:center;gap:6px">
+        <label>Cols</label>
+        <input type="number" id="inp-cols" value="4" min="3" max="8">
+      </div>
+      <div style="display:flex;align-items:center;gap:6px">
+        <label>Pits</label>
+        <input type="number" id="inp-pits" value="3" min="1" max="6">
+      </div>
+      <button class="btn primary" onclick="initGame()">New Game</button>
+      <button class="btn" id="btn-step" onclick="agentStep()">Step ▶</button>
+      <button class="btn" id="btn-auto" onclick="toggleAuto()">Auto ▷▷</button>
+      <div class="speed-wrap">
+        <label>Speed</label>
+        <input type="range" id="speed" min="100" max="1500" value="700" step="100" style="width:80px">
+      </div>
+    </div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--visited);border:1px solid rgba(255,255,255,0.1)"></div>Visited</div>
+      <div class="legend-item"><div class="legend-dot" style="background:rgba(0,201,122,0.25);border:1px solid rgba(0,201,122,0.4)"></div>Safe (proven)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--unknown);border:1px solid rgba(255,255,255,0.08)"></div>Unknown</div>
+      <div class="legend-item"><div class="legend-dot" style="background:rgba(255,77,109,0.25);border:1px solid rgba(255,77,109,0.5)"></div>Pit confirmed</div>
+      <div class="legend-item"><div class="legend-dot" style="background:rgba(255,136,0,0.25);border:1px solid rgba(255,136,0,0.5)"></div>Wumpus confirmed</div>
+    </div>
+    <div class="grid-wrap">
+      <div id="grid"></div>
+    </div>
+    <div class="status-bar mono" id="status-bar">Ready. Press New Game to begin.</div>
+  </div>
+  <div class="right-panel">
+    <div class="section-title">Metrics Dashboard</div>
+    <div class="metric-grid">
+      <div class="metric"><div class="metric-val" id="m-steps">0</div><div class="metric-key">Agent Steps</div></div>
+      <div class="metric"><div class="metric-val" id="m-infer">0</div><div class="metric-key">Inference Steps</div></div>
+      <div class="metric"><div class="metric-val" id="m-safe">0</div><div class="metric-key">Safe Cells</div></div>
+      <div class="metric"><div class="metric-val" id="m-kb">0</div><div class="metric-key">KB Clauses</div></div>
+    </div>
+    <hr class="separator">
+    <div class="section-title">Current Percepts</div>
+    <div class="percept-box">
+      <div style="font-size:11px;color:var(--muted);margin-bottom:4px">Agent at <span class="mono" id="agent-pos" style="color:var(--accent)">—</span></div>
+      <div class="percept-list" id="percept-list"><span class="percept-tag none">No percepts</span></div>
+    </div>
+    <hr class="separator">
+    <div class="section-title">KB / Inference Log</div>
+    <div class="kb-log" id="kb-log"><div class="kb-entry">Waiting for game start...</div></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
